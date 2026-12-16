@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Daniel J Wood | Platform Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--line:#262920;--ink:#e8e8e4;--dim:#8a8c85;--gray:#b4b6af;--green:#6f8240;--hi:#93a65e;color-scheme:dark;
+--sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{background:#000;scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:#000;color:var(--ink);font:400 15px/1.65 var(--sans);-webkit-text-size-adjust:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+nav.top{max-width:1120px;margin:0 auto;padding:18px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;border-bottom:1px solid var(--line);font:400 12px var(--mono);color:var(--dim)}
+nav.top .mark{color:var(--ink);font-weight:500}
+nav.top .cls{color:var(--green)}
+nav.top .links{margin-left:auto;display:flex;gap:20px}
+nav.top a{text-decoration:none;color:var(--gray)}nav.top a:hover{color:var(--hi)}
+.hero{max-width:1120px;margin:0 auto;padding:76px 20px 52px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:32px;align-items:center}
+h1{font:300 clamp(44px,8vw,88px)/1 var(--sans);letter-spacing:-.03em;margin:0 0 22px}
+.lead{font:500 clamp(20px,3vw,28px)/1.25 var(--sans);color:var(--hi);margin:0 0 10px}
+.sub{color:var(--gray);max-width:44ch;margin:0 0 30px;font-size:17px}
+.cmd{font:400 13px var(--mono);color:var(--dim);margin:0;min-height:1.65em;overflow-wrap:anywhere}
+.cmd b{color:var(--green)}
+.ct{font:400 13px var(--mono);color:var(--dim);margin:-14px 0 26px;overflow-wrap:anywhere}
+.ct a,.body a{color:var(--hi)}.ct a:hover,.body a:hover{color:var(--ink)}
+.btn{display:inline-block;font:500 13px var(--mono);color:#000;background:var(--green);padding:9px 16px;text-decoration:none}
+.btn:hover{background:var(--hi)}
+.dlw{margin:0 0 24px}
+nav.top a.dl{color:var(--hi)}
+.orb{width:100%;max-width:470px;height:auto;justify-self:end}
+.orb *{fill:none;stroke:var(--green);stroke-width:1}
+.orb .ct{stroke:#34431f;stroke-width:.8}
+.orb .ix{stroke:#566b30;stroke-width:1.3}
+.orb .gr{stroke:#171914;stroke-width:.6}
+.orb .fr{stroke:#3a3c36}
+.orb .ol{stroke:var(--hi);stroke-width:1.5;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:dr 2s ease-out forwards}
+.orb .pn{fill:#000;stroke:#3a3c36}
+.orb text{fill:var(--dim);stroke:#000;stroke-width:3px;paint-order:stroke;font:9px var(--mono)}
+.orb text.g{fill:var(--gray);font-size:10px}
+.orb text.lk{font-style:italic}
+.orb .sn{stroke:var(--hi);stroke-width:1.2}
+.orb .sd{fill:var(--hi);stroke:none}
+.orb .lv{animation:rv .5s ease-out backwards;animation-delay:calc(var(--i)*.14s + .8s)}
+.orb .ping{stroke:var(--hi);opacity:0;animation:pg 2.4s ease-out calc(var(--i)*.5s + 2.4s) 3}
+@keyframes rv{from{opacity:0}to{opacity:1}}@keyframes dr{to{stroke-dashoffset:0}}@keyframes pg{0%{opacity:.8;r:3px}100%{opacity:0;r:22px}}
+.termwrap{max-width:1120px;margin:0 auto;padding:0 20px 36px}
+.term{border:1px solid var(--line);background:#000}
+.term>header{display:flex;align-items:center;gap:12px;padding:9px 14px;border-bottom:1px solid var(--line);font:400 12px var(--mono);color:var(--dim)}
+.term>header b{color:var(--gray);font-weight:500}
+.term>header button{margin-left:auto}
+pre.tty{margin:0;padding:14px 16px;height:min(62vh,460px);overflow:auto;font:400 13px/1.55 var(--mono);background:#000;white-space:pre-wrap;overflow-wrap:anywhere}
+.caret{display:inline-block;width:.6em;height:1.1em;background:var(--green);vertical-align:text-bottom;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px 60px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;align-items:start}
+nav.idx{position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px);border:1px solid var(--line);padding:14px}
+nav.idx h2{font:500 12px var(--mono);color:var(--green);margin:0 0 10px}
+nav.idx a{display:block;text-decoration:none;padding:5px 8px;border-left:1px solid var(--line);margin-bottom:3px;font:400 12px/1.35 var(--mono);overflow-wrap:anywhere;color:var(--gray)}
+nav.idx a:hover{border-left-color:var(--green);color:var(--ink)}
+nav.idx small{display:block;color:var(--dim)}
+.tools{margin-top:12px}
+button{font:500 12px var(--mono);background:#000;color:var(--gray);border:1px solid var(--dim);padding:6px 11px;cursor:pointer}
+button:hover{border-color:var(--green);color:var(--ink)}
+button[aria-pressed="true"]{background:var(--green);color:#000;border-color:var(--green)}
+main{display:grid;gap:22px;min-width:0}
+.res{border:1px solid var(--line);background:#000;min-width:0}
+.res.op{border-top:2px solid var(--green)}
+.res>header{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;padding:12px 16px;border-bottom:1px solid var(--line)}
+.kind{font:500 13px var(--mono);color:var(--hi)}
+.nm{font:400 12px var(--mono);color:var(--dim);overflow-wrap:anywhere}
+.res>header button{margin-left:auto;align-self:center}
+.labels{display:flex;flex-wrap:wrap;gap:6px;padding:12px 16px 0}
+.lb{border:1px solid var(--line);padding:1px 8px;font:400 12px var(--mono);color:var(--dim)}
+.lb b{color:var(--gray);font-weight:400}
+.body{padding:14px 16px 20px}
+.body p{margin:0 0 12px;max-width:68ch;color:var(--gray)}
+.role{font:500 24px/1.2 var(--sans)!important;letter-spacing:-.01em;color:var(--ink)!important;margin:0 0 4px!important}
+.meta{font:400 12px var(--mono)!important;color:var(--dim)!important;margin:0 0 14px!important}
+.ph{display:inline-block;font:500 10px/1 var(--mono);padding:4px 7px;margin-left:10px;vertical-align:middle;border:1px solid var(--dim);color:var(--gray)}
+.ph.Active{background:var(--green);border-color:var(--green);color:#000}
+ul.ob{list-style:none;margin:0;padding:0;max-width:72ch;color:var(--gray)}
+ul.ob li{padding-left:22px;position:relative;margin-bottom:9px}
+ul.ob li::before{content:">";position:absolute;left:0;color:var(--green);font-family:var(--mono)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
+.stat{border:1px solid var(--line);padding:10px 12px}
+.stat strong{display:block;font:300 36px/1.1 var(--sans);color:var(--hi);letter-spacing:-.02em}
+.stat span{font:400 12px var(--mono);color:var(--dim)}
+.grp{margin-bottom:14px}.grp h3{font:500 12px var(--mono);color:var(--green);margin:0 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{border:1px solid var(--line);padding:2px 9px;font:400 12px var(--mono);color:var(--gray)}
+table{border-collapse:collapse;width:100%}td{padding:8px;border-top:1px solid var(--line);vertical-align:top;color:var(--gray)}td:first-child{border-top-color:var(--line)}tr:first-child td{border-top:0}td:last-child{text-align:right;color:var(--dim);white-space:nowrap;font:400 12px var(--mono)}
+pre.raw{margin:0;padding:14px 16px 18px;overflow-x:auto;font:400 13px/1.55 var(--mono);background:#000;color:var(--gray)}
+.k{color:var(--hi)}.s{color:var(--gray)}.c{color:var(--dim);font-style:italic}
+footer{max-width:1120px;margin:0 auto;padding:20px 20px 40px;border-top:1px solid var(--line);color:var(--dim);font:400 12px/1.6 var(--mono)}
+@media (max-width:820px){.hero{grid-template-columns:1fr;padding-top:48px}.orb{justify-self:center;max-width:420px}.wrap{grid-template-columns:1fr}nav.idx{position:static}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.caret{animation:none}.orb .ping,.orb .lv{animation:none}.orb .ol{animation:none;stroke-dashoffset:0}.orb .nd{animation:none;opacity:1}}
+</style>
+</head>
+<body>
+<nav class="top"><span class="mark">DJW</span><span class="cls">UNCLASSIFIED // PUBLIC PORTFOLIO</span><span class="links"><a href="#daniel-j-wood">Profile</a><a href="#defense-unicorns-platform-fde">Experience</a><a href="#certifications">Credentials</a><a href="#contact">Contact</a><a class="dl" href="https://drive.proton.me/urls/MHSBE71E4G#N1vPJOLEoJXl" target="_blank" rel="noopener">Resume</a></span></nav>
+<header class="hero">
+  <div>
+    <h1>Daniel J Wood</h1>
+    <p class="lead">Platform Engineer.</p>
+    <p class="sub">Building and securing Kubernetes platforms, and shipping mission software to air-gapped environments with Zarf and UDS.</p>
+    <p class="ct">Buffalo Grove, IL &nbsp;|&nbsp; <a href="mailto:daniel.j.wood7@gmail.com">daniel.j.wood7@gmail.com</a> &nbsp;|&nbsp; <a href="https://www.linkedin.com/in/danieljwood7/" target="_blank" rel="noopener">LinkedIn</a></p>
+    <p class="dlw"><a class="btn" href="https://drive.proton.me/urls/MHSBE71E4G#N1vPJOLEoJXl" target="_blank" rel="noopener">Download resume</a></p>
+    <p class="cmd" id="cmd" aria-label="kubectl get operator daniel-j-wood -o yaml"></p>
+  </div>
+  <svg class="orb" id="kube" viewBox="0 0 480 410" role="img" aria-label="Decorative stylized topographic map of Illinois with contour lines and markers for Chicago, Springfield, Charles Mound and Cairo"></svg>
+</header>
+<section class="termwrap" aria-label="Resume manifest typed out">
+  <div class="term">
+    <header><b>portfolio.yaml</b><span>kubectl apply -f portfolio.yaml</span><button type="button" id="ttyBtn">Skip</button></header>
+    <pre class="tty" id="tty" aria-hidden="true"></pre>
+  </div>
+</section>
+<div class="wrap">
+  <nav class="idx" aria-label="Resources">
+    <h2>kubectl get all</h2>
+    <div id="idx"></div>
+    <div class="tools"><button id="rawAll" aria-pressed="false">Show raw YAML</button></div>
+  </nav>
+  <main id="main"></main>
+</div>
+<footer id="foot"></footer>
+
+<script type="text/yaml" id="manifest">
+apiVersion: portfolio.dev/v1
+kind: Operator
+metadata:
+  name: daniel-j-wood
+  labels:
+    role: platform-engineer
+    service: us-army-veteran
+    experience: 6-plus-years
+    stack: kubernetes-zarf-uds
+spec:
+  title: Platform Engineer
+  mission: >-
+    Platform Engineer with six-plus years of DevSecOps and cloud infrastructure
+    experience building and securing Kubernetes platforms and the delivery
+    pipelines that run on them. Packages and delivers mission software into
+    disconnected and air-gapped environments with Zarf and the Unified Defense
+    Stack (UDS). U.S. Army veteran holding CompTIA Security+, CKS, CKA,
+    Terraform Associate, and AWS Certified DevOps Engineer certifications.
+  focus:
+    - Kubernetes platform engineering with Infrastructure as Code and GitOps
+    - Air-gap software delivery with Zarf and the Unified Defense Stack (UDS)
+    - Secure CI/CD pipelines and software supply chain security (SBOM)
+    - Container security and vulnerability remediation
+    - Bridging application teams and production environments
+status:
+  phase: Deployed
+  currentAssignment: Defense Unicorns
+---
+apiVersion: portfolio.dev/v1
+kind: Skillset
+metadata:
+  name: core-skills
+spec:
+  groups:
+    Platform and Delivery:
+      - Kubernetes
+      - Zarf
+      - UDS
+      - GitOps
+      - Containerization
+      - CI/CD
+    Automation and IaC:
+      - Terraform
+      - Python
+      - Shell Scripting
+      - Linux
+      - Git
+    Cloud:
+      - AWS
+      - Azure
+      - Google Cloud Platform
+    Security:
+      - Identity Access Management
+      - Container Security
+      - SBOM
+      - SAST
+      - SCA
+      - Vulnerability Remediation
+    Observability:
+      - Monitoring
+      - Observability
+      - Troubleshooting
+      - Datadog
+      - CloudWatch
+      - CloudTrail
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: defense-unicorns-platform-fde
+  labels: {org: defense-unicorns, focus: platform-fde}
+spec:
+  role: Platform / Forward Deployed Engineer
+  organization: Defense Unicorns
+  location: Remote
+  period: {start: Sep 2026, end: present}
+  objectives:
+    - Build and automate Kubernetes runtime production environments for mission-focused federal customers.
+    - Package and deliver applications into disconnected and air-gapped environments with Zarf and UDS.
+    - Serve as the bridge between application teams and the platform, advocating best practices for custom, COTS, and OSS workloads.
+    - Deliver Infrastructure as Code, GitOps, and security automation across customer engagements.
+    - Validate implementations against requirements to keep the platform secure, reliable, and easy to consume.
+    - Provide remote and on-site technical support across multiple defense programs, collaborating with customers and engineers to resolve platform and deployment issues.
+status:
+  phase: Active
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mtsi-devsecops
+  labels: {org: mtsi, mode: remote}
+spec:
+  role: Senior DevSecOps Engineer
+  organization: MTSI
+  location: Remote
+  period: {start: Oct 2025, end: Sep 2026}
+  periods:
+    - {start: Nov 2024, end: Apr 2025}
+    - {start: Oct 2025, end: Sep 2026}
+  objectives:
+    - Developed and implemented robust DevSecOps infrastructure and capabilities across the full software lifecycle, including application deployments, security configurations, pipelines, and services.
+    - Built, monitored, and maintained secure CI/CD pipelines with integrated security checks at every stage, including container CVE detection and remediation.
+    - Architected, deployed, and maintained Kubernetes environments; implemented GitOps principles for streamlined deployments and configuration management.
+    - Leveraged IaC principles with Terraform to automate infrastructure provisioning, ensuring rapid deployment, scalability, and maintainability.
+    - Served as Technical Lead on an internal R&D project developing IaC for a developer platform following Secure Cloud Computing Architecture (SCCA) for IL5 compliance.
+status:
+  phase: Complete
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: okta-senior-devsecops
+  labels: {org: okta, mode: remote}
+spec:
+  role: Senior DevSecOps Engineer
+  organization: Okta
+  location: Remote
+  period: {start: Apr 2025, end: Oct 2025}
+  objectives:
+    - Integrated SDLC practices into automated CI/CD pipelines, partnering with data engineers to improve deployment security and efficiency.
+    - Strengthened software supply chain security through pipeline security, delivery tooling, key and configuration management, and SBOM generation.
+    - Investigated and coordinated vulnerability remediation across the environment with IT teams and subject matter experts.
+status:
+  phase: Complete
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: qa-cloud-infrastructure
+  labels: {org: qa-ltd, mode: remote, clouds: aws-azure-gcp}
+spec:
+  role: Cloud Infrastructure Engineer
+  organization: QA Ltd
+  location: Remote
+  period: {start: Dec 2021, end: Nov 2024}
+  objectives:
+    - Designed, implemented, and troubleshot IaC templates, Lambda functions, IAM policies, Kubernetes clusters, CI/CD pipelines, and containers across AWS, Azure, and Google Cloud Platform.
+    - Reduced downtime by 50% by proactively monitoring cloud infrastructure performance and implementing resilience measures.
+    - Cut deprecation-related downtime by 90% across 1000 labs by streamlining deprecation tracking workflows.
+    - Reduced cloud service costs by up to 30% through data-driven optimization.
+  metrics:
+    - {label: reduction in downtime, value: 50%}
+    - {label: fewer deprecation-related outages, value: 90%}
+    - {label: cloud cost reduction, value: up to 30%}
+status:
+  phase: Complete
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: salesforce-operations
+  labels: {org: salesforce, mode: remote}
+spec:
+  role: Operations Specialist
+  organization: Salesforce
+  location: Remote
+  period: {start: Apr 2021, end: Oct 2021}
+  objectives:
+    - Coordinated production incident management with leadership and development teams on bug fixes, maintenance, and customer issues.
+    - Partnered with Support and Product teams to drive successful customer outcomes.
+status:
+  phase: Complete
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ensono-aws-engineer
+  labels: {org: ensono, site: downers-grove-il}
+spec:
+  role: AWS Engineer
+  organization: Ensono
+  location: Downers Grove, IL
+  period: {start: Sep 2019, end: Aug 2020}
+  objectives:
+    - Resolved client issues and requests across Terraform, Jenkins, and AWS (EC2, Auto Scaling Groups, S3, Glue, Lambda, CloudFront).
+    - Used Terraform to automate scalable, self-scaling environments.
+    - Monitored and alerted with Datadog, CloudWatch, and CloudTrail.
+status:
+  phase: Complete
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: us-army-91b
+  labels: {branch: us-army, mos: 91b}
+spec:
+  role: Wheeled Vehicle Mechanic (91B)
+  organization: United States Army
+  period: {start: Jan 2012, end: Sep 2019}
+  objectives:
+    - Performed preventive maintenance checks and services on military vehicles.
+status:
+  phase: Complete
+---
+apiVersion: security.portfolio.dev/v1
+kind: Credential
+metadata:
+  name: certifications
+spec:
+  items:
+    - {name: CompTIA Security+, issuer: CompTIA, issued: Oct 2026}
+    - {name: "HashiCorp Certified: Terraform Associate", issuer: HashiCorp, issued: Jul 2025}
+    - {name: Certified Kubernetes Security Specialist (CKS), issuer: CNCF, issued: Sep 2024}
+    - {name: Certified Kubernetes Administrator (CKA), issuer: CNCF, issued: Feb 2023}
+    - {name: AWS Certified DevOps Engineer, issuer: AWS, issued: Jul 2022}
+---
+apiVersion: portfolio.dev/v1
+kind: Education
+metadata:
+  name: american-military-university
+spec:
+  institution: American Military University
+  degree: Bachelor of Applied Science, Health Sciences
+  graduated: Oct 2019
+---
+apiVersion: portfolio.dev/v1
+kind: Contact
+metadata:
+  name: contact
+  labels: {location: buffalo-grove-il}
+spec:
+  location: Buffalo Grove, IL
+  email: daniel.j.wood7@gmail.com
+  linkedin: https://www.linkedin.com/in/danieljwood7/
+  resume: https://drive.proton.me/urls/MHSBE71E4G#N1vPJOLEoJXl
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
+<script>
+(function(){
+  var esc=function(s){return String(s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})};
+  var src=document.getElementById('manifest').textContent;
+  var parts=src.split(/^---\s*$/m).map(function(p){return p.trim()}).filter(Boolean);
+  var docs=[],ok=false;
+  try{docs=parts.map(function(p){return jsyaml.load(p)});ok=true}catch(e){console.error(e)}
+
+  function hl(t){return esc(t).split('\n').map(function(l){
+    if(/^\s*#/.test(l))return '<span class="c">'+l+'</span>';
+    return l.replace(/^(\s*-?\s*)([A-Za-z0-9_.\/ -]+?):(?=\s|$)(.*)$/,function(_,a,k,v){return a+'<span class="k">'+k+'</span>:'+v.replace(/^(\s+)(.+)$/,function(_,sp,x){return sp+'<span class="s">'+x+'</span>'})})
+  }).join('\n')}
+
+  var body={
+    Operator:function(d){var s=d.spec,h='<p class="role">'+esc(s.title)+'</p><p>'+esc(s.mission)+'</p><ul class="ob">';
+      s.focus.forEach(function(f){h+='<li>'+esc(f)+'</li>'});return h+'</ul>'},
+    Skillset:function(d){var h='';Object.keys(d.spec.groups).forEach(function(g){
+      h+='<div class="grp"><h3>'+esc(g)+'</h3><div class="chips">'+d.spec.groups[g].map(function(x){return '<span class="chip">'+esc(x)+'</span>'}).join('')+'</div></div>'});return h},
+    Deployment:function(d){var s=d.spec,p=s.period,ph=(d.status||{}).phase||'';
+      var h='<p class="role">'+esc(s.role)+'<span class="ph '+esc(ph)+'">'+esc(ph.toUpperCase())+'</span></p><p class="meta">'+esc(s.organization)+(s.location?', '+esc(s.location):'')+', '+(s.periods?s.periods.map(function(q){return esc(q.start)+' to '+esc(q.end)}).join(' | '):(p.start?esc(p.start)+' to '+esc(p.end):'Current role'))+'</p><ul class="ob">';
+      s.objectives.forEach(function(o){h+='<li>'+esc(o)+'</li>'});h+='</ul>';
+      if(s.metrics){h+='<div class="stats">'+s.metrics.map(function(m){return '<div class="stat"><strong>'+esc(m.value)+'</strong><span>'+esc(m.label)+'</span></div>'}).join('')+'</div>'}
+      return h},
+    Credential:function(d){return '<table>'+d.spec.items.map(function(i){return '<tr><td>'+esc(i.name)+'<br><span style="color:var(--dim)">'+esc(i.issuer)+'</span></td><td>'+esc(i.issued)+'</td></tr>'}).join('')+'</table>'},
+    Contact:function(d){var s=d.spec;return '<ul class="ob"><li>'+esc(s.location)+'</li><li><a href="mailto:'+esc(s.email)+'">'+esc(s.email)+'</a></li><li><a href="'+esc(s.linkedin)+'" target="_blank" rel="noopener">'+esc(s.linkedin.replace('https://www.',''))+'</a></li><li><a href="'+esc(s.resume)+'" target="_blank" rel="noopener">Download resume</a></li></ul>'},
+    Education:function(d){var s=d.spec;return '<p class="role">'+esc(s.institution)+'</p><p class="meta">'+esc(s.degree)+', graduated '+esc(s.graduated)+'</p>'}
+  };
+
+  var main=document.getElementById('main'),idx=document.getElementById('idx');
+  parts.forEach(function(raw,i){
+    var d=ok?docs[i]:null,id='r-'+(d?d.metadata.name:'doc-'+i),art=document.createElement('article');
+    art.className='res'+(d&&d.kind==='Operator'?' op':'');art.id=id.replace(/^r-/,'');
+    var kind=d?d.kind:'Document',nm=d?d.metadata.name:'unparsed';
+    var labels=d&&d.metadata.labels?'<div class="labels">'+Object.keys(d.metadata.labels).map(function(k){return '<span class="lb">'+esc(k)+'=<b>'+esc(d.metadata.labels[k])+'</b></span>'}).join('')+'</div>':'';
+    art.innerHTML='<header><span class="kind">'+esc(kind)+'</span><span class="nm">'+esc(d?d.apiVersion+' / '+nm:nm)+'</span><button type="button" aria-pressed="'+(!d)+'">Raw YAML</button></header>'+labels+
+      '<div class="body"'+(d?'':' hidden')+'>'+(d&&body[kind]?body[kind](d):'')+'</div><pre class="raw"'+(d?' hidden':'')+'>'+hl(raw)+'</pre>';
+    var btn=art.querySelector('button'),b=art.querySelector('.body'),pre=art.querySelector('.raw');
+    btn.addEventListener('click',function(){var on=btn.getAttribute('aria-pressed')!=='true';set(on)});
+    function set(on){btn.setAttribute('aria-pressed',on);pre.hidden=!on;b.hidden=on||!d}
+    art._set=set;main.appendChild(art);
+    var a=document.createElement('a');a.href='#'+art.id;a.innerHTML=esc(kind.toLowerCase()+'/'+nm)+'<small>'+esc(d&&d.status&&d.status.phase?d.status.phase:'Ready')+'</small>';idx.appendChild(a);
+  });
+  var all=document.getElementById('rawAll');
+  all.addEventListener('click',function(){var on=all.getAttribute('aria-pressed')!=='true';all.setAttribute('aria-pressed',on);all.textContent=on?'Show rendered view':'Show raw YAML';
+    main.querySelectorAll('.res').forEach(function(a){a._set(on)})});
+  document.getElementById('foot').textContent=parts.length+' resources parsed from 1 manifest ('+(ok?'js-yaml 4.1.0':'parser unavailable, raw view shown')+'). Edit the YAML block in the page source to change anything above.';
+
+  (function(){var k=document.getElementById('kube');if(!k)return;
+    var X0=20,Y0=20,W=440,H=376,S=8,i,j,CX=240,K=67.4,KX=K*.768,
+        px=function(lo,la){return[CX+(lo+89.53)*KX,20+(42.55-la)*K]},
+        ll=function(x,y){return[(x-CX)/KX-89.53,42.55-(y-20)/K]},
+        G=function(lo,la,A,sx,sy,cx,cy){var a=(lo-cx)/sx,b=(la-cy)/sy;return A*Math.exp(-(a*a+b*b)/2)},
+        F=function(x,y){var q=ll(x,y),lo=q[0],la=q[1];
+          return 380+70*(la-37)+G(lo,la,390,.5,.45,-90.24,42.37)+G(lo,la,100,1.1,.7,-90,42.1)+G(lo,la,380,.45,.2,-88.5,37.55)+G(lo,la,300,.4,.2,-89.2,37.6)-G(lo,la,120,.35,.3,-89.2,37)+G(lo,la,80,.9,.5,-89,40.5)+G(lo,la,70,.5,.4,-88,41.8)+12*Math.sin(lo*9)*Math.sin(la*11)},
+        ring=[[-90.64,42.51],[-87.80,42.49],[-87.82,42.36],[-87.80,42.18],[-87.67,42.05],[-87.61,41.88],[-87.55,41.73],[-87.53,41.70],[-87.53,40.0],[-87.53,39.35],[-87.62,38.95],[-87.53,38.68],[-87.76,38.41],[-87.93,38.15],[-88.03,37.80],[-88.13,37.71],[-88.30,37.45],[-88.48,37.37],[-88.73,37.15],[-89.17,37.0],[-89.46,37.22],[-89.52,37.30],[-89.82,37.90],[-90.10,38.08],[-90.17,38.62],[-90.18,38.89],[-90.43,38.97],[-90.65,39.32],[-91.05,39.50],[-91.41,39.93],[-91.43,40.30],[-91.38,40.55],[-91.10,40.80],[-90.95,40.95],[-91.05,41.25],[-90.58,41.51],[-90.33,41.60],[-90.16,41.87],[-90.16,42.09],[-90.20,42.25],[-90.43,42.42]],
+        pd='M'+ring.map(function(p){var q=px(p[0],p[1]);return q[0].toFixed(1)+' '+q[1].toFixed(1)}).join('L')+'Z',
+        cols=W/S,rows=Math.floor(H/S),g=[],f=function(v){return v.toFixed(1)},h='';
+    for(j=0;j<=rows;j++){g[j]=[];for(i=0;i<=cols;i++)g[j][i]=F(X0+i*S,Y0+j*S)}
+    h+='<defs><clipPath id="ilc"><path d="'+pd+'"/></clipPath></defs><rect class="fr" x="20" y="20" width="440" height="376"/>';
+    for(i=1;i<11;i++)h+='<path class="gr" d="M'+(20+i*40)+' 20V396"/><text x="'+(20+i*40)+'" y="14" text-anchor="middle">'+(10+i)+'</text>';
+    for(j=1;j<10;j++)h+='<path class="gr" d="M20 '+(20+j*40)+'H460"/><text x="10" y="'+(23+j*40)+'" text-anchor="middle">'+(30+j)+'</text>';
+    var T={1:['left','bottom'],2:['bottom','right'],3:['left','right'],4:['top','right'],5:['top','left','bottom','right'],6:['top','bottom'],7:['top','left'],8:['top','left'],9:['top','bottom'],10:['top','right','left','bottom'],11:['top','right'],12:['left','right'],13:['bottom','right'],14:['left','bottom']};
+    h+='<g clip-path="url(#ilc)">';
+    for(var li=0;li<10;li++){var L=300+li*100,d='';
+      for(j=0;j<rows;j++)for(i=0;i<cols;i++){
+        var a=g[j][i],b=g[j][i+1],c=g[j+1][i+1],e=g[j+1][i],x=X0+i*S,y=Y0+j*S,t=(a>L?8:0)|(b>L?4:0)|(c>L?2:0)|(e>L?1:0);
+        if(t===0||t===15)continue;
+        var P={top:[x+S*(L-a)/(b-a),y],right:[x+S,y+S*(L-b)/(c-b)],bottom:[x+S*(L-e)/(c-e),y+S],left:[x,y+S*(L-a)/(e-a)]},q=T[t];
+        for(var z=0;z<q.length;z+=2){var p1=P[q[z]],p2=P[q[z+1]];d+='M'+f(p1[0])+' '+f(p1[1])+'L'+f(p2[0])+' '+f(p2[1])}
+      }
+      h+='<g class="lv" style="--i:'+li+'"><path class="'+(li%5===2?'ix':'ct')+'" d="'+d+'"/></g>';
+    }
+    h+='</g><path class="ol" pathLength="1" d="'+pd+'"/>';
+    h+='<path d="M44 66V40M38 47L44 38L50 47"/><text x="44" y="34" text-anchor="middle">N</text><text class="lk" x="396" y="100" text-anchor="middle">Lake Michigan</text>';
+    [[-87.96,42.16,'Buffalo Grove','','l',0],[-87.63,41.88,'Chicago','','r',0],[-89.65,39.80,'Springfield','state capital','r',0],[-90.24,42.37,'Charles Mound','1,235 ft, highest point','l',0],[-89.18,37.0,'Cairo','279 ft, lowest point','r',-14]].forEach(function(m,i){
+      var q=px(m[0],m[1]),x=q[0],y=q[1],end=m[4]==='l',tx=end?x-13:x+13,an=end?'end':'start',ty=y+m[5];
+      h+='<circle class="ping" style="--i:'+i+'" cx="'+f(x)+'" cy="'+f(y)+'" r="3"/><path class="sn" d="M'+f(x-9)+' '+f(y)+'H'+f(x-4)+'M'+f(x+4)+' '+f(y)+'H'+f(x+9)+'M'+f(x)+' '+f(y-9)+'V'+f(y-4)+'M'+f(x)+' '+f(y+4)+'V'+f(y+9)+'"/><circle class="sd" cx="'+f(x)+'" cy="'+f(y)+'" r="2"/>'+
+        '<text class="g" x="'+f(tx)+'" y="'+f(ty+3)+'" text-anchor="'+an+'">'+m[2]+'</text>'+(m[3]?'<text x="'+f(tx)+'" y="'+f(ty+14)+'" text-anchor="'+an+'">'+m[3]+'</text>':'');
+    });
+    h+='<rect class="pn" x="24" y="350" width="176" height="42"/><text x="34" y="366">Illinois, stylized relief</text><text class="g" x="34" y="380">contour interval 100 ft</text>';
+    k.innerHTML=h})();
+  var tty=document.getElementById('tty'),ttyBtn=document.getElementById('ttyBtn'),full=src.trim(),pos=0,timer=null,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function paint(done){tty.innerHTML=hl(full.slice(0,pos))+(done?'':'<span class="caret"></span>');tty.scrollTop=tty.scrollHeight}
+  function finish(){clearInterval(timer);timer=null;pos=full.length;paint(true);ttyBtn.textContent='Replay'}
+  function begin(){pos=0;ttyBtn.textContent='Skip';if(reduce){finish();return}paint(false);timer=setInterval(function(){pos=Math.min(full.length,pos+6);paint(false);if(pos>=full.length)finish()},16)}
+  ttyBtn.addEventListener('click',function(){if(timer){finish()}else{begin()}});
+  if(reduce){finish()}else{setTimeout(begin,1400)}
+  var cmd='kubectl get operator daniel-j-wood -o yaml',el=document.getElementById('cmd');
+  function line(t){el.innerHTML='<b>$</b> '+esc(t)}
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){line(cmd)}else{var n=0;line('');var t=setInterval(function(){line(cmd.slice(0,++n));if(n>=cmd.length)clearInterval(t)},35)}
+})();
+</script>
+</body>
+</html>
