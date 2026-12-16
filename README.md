@@ -1,3 +1,11 @@
-# Portfolio
+# Daniel J Wood Portfolio
 
-Minimal portfilo website created using a [template](https://github.com/nisarhassan12/portfolio-template) created by [Nisar](https://github.com/nisarhassan12). Thank you!
+Personal portfolio for Daniel J Wood, Platform Engineer.
+
+## Development
+
+Edit `index.html` to update the portfolio content and presentation.
+
+## Deployment
+
+GitHub Pages serves the repository as a static website. The root page requires `index.html`.
